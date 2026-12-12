@@ -9,7 +9,7 @@ export const Role_Permissions: Record<Role, Permission[]> = {
         "approval:create", "publication:create", "user:manage", "task:manage", "audit:view"],
     design_team: ["event:view", "task:update_own", "design:upload", "design:view_all", "comment:create"],
     media_team: ["event:view", "design:view_approved", "publication:create"],
-    reviewer: ["event:view", "approval:create", "design:view_all", "comment:create"],
+    reviewer: ["event:view", "design:view_all", "comment:create"],
 };
 
 export function can(role: Role | undefined, permission: Permission): boolean {
