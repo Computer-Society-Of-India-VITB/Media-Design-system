@@ -243,11 +243,20 @@ app.get('/api/analytics', requirePerm('event:view'), async (c) => {
       db.select().from(designs),
     ]);
 
+    const pendingDesigns = allTasks.filter((t) => t.status !== 'completed').length;
+    const pendingApprovals = allDesigns.filter((d) => d.status === 'pending_review').length;
+    const readyForMedia = allDesigns.filter((d) => d.status === 'approved').length;
+
     return c.json({
       totalEvents: allEvents.length,
-      activeTasks: allTasks.filter((t) => t.status !== 'completed').length,
-      pendingApprovals: allDesigns.filter((d) => d.status === 'pending_review').length,
-      approvedDesigns: allDesigns.filter((d) => d.status === 'approved').length,
+      activeTasks: pendingDesigns,
+      pendingDesigns,
+      pendingApprovals,
+      approvedDesigns: readyForMedia,
+      readyForMedia,
+      publishedThisMonth: 0,
+      upcomingDeadlinesCount: 0,
+      upcomingDeadlines: [],
     });
   } finally {
     await client.end();
@@ -558,7 +567,13 @@ app.get('/api/users', requirePerm('user:manage'), async (c) => {
   const { db, client } = createDb(getConnectionString(c.env));
   try {
     const rows = await db.select().from(users);
-    return c.json(rows);
+    return c.json(
+      rows.map((u) => ({
+        ...u,
+        active: (u as { active?: boolean }).active ?? true,
+        joinedAt: (u as { joinedAt?: string; createdAt?: Date | string }).joinedAt ?? u.createdAt,
+      })),
+    );
   } finally {
     await client.end();
   }

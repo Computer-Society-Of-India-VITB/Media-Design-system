@@ -23,7 +23,7 @@ interface AuthContextValue extends RoleCapabilities {
   isLoading: boolean;
   isAuthenticated: boolean;
   isMockMode: boolean;
-  loginWithGoogle: () => Promise<void>;
+  loginWithGoogle: (idToken?: string) => Promise<void>;
   logout: () => Promise<void>;
   switchMockRole: (role: UserRole) => void;
 }
@@ -64,8 +64,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const loginWithGoogle = useCallback(async () => {
-    const result = await authService.loginWithGoogle();
+  const loginWithGoogle = useCallback(async (idToken?: string) => {
+    const result = await authService.loginWithGoogle(idToken);
     if (result.redirectUrl) {
       window.location.href = result.redirectUrl;
       return;

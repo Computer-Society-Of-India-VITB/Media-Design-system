@@ -14,13 +14,14 @@ export const authService = {
    * Starts Google OAuth login flow via the backend (/api/auth/login).
    * In live mode, the backend returns an OAuth redirect URL or sets the httpOnly session cookie.
    */
-  async loginWithGoogle(): Promise<{ redirectUrl?: string; user?: User }> {
+  async loginWithGoogle(idToken?: string): Promise<{ redirectUrl?: string; user?: User }> {
     if (USE_MOCK) {
       mockSessionUser = MOCK_USERS[0] ?? null;
       return { user: mockSessionUser ?? undefined };
     }
     return apiRequest<{ redirectUrl?: string; user?: User }>('/api/auth/login', {
       method: 'POST',
+      body: { idToken },
     });
   },
 

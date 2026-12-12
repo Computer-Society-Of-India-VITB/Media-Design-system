@@ -290,7 +290,7 @@ export function DashboardPage() {
                 </Button>
               </CardHeader>
               <CardContent className="px-6 pb-6 space-y-1.5">
-                {data.upcomingDeadlines.length === 0 ? (
+                {(data.upcomingDeadlines ?? []).length === 0 ? (
                   <EmptyState
                     icon={<CalendarClock className="h-5 w-5" />}
                     title="No upcoming deadlines"
@@ -303,7 +303,7 @@ export function DashboardPage() {
                     className="border-0 shadow-none py-8"
                   />
                 ) : (
-                  data.upcomingDeadlines.slice(0, 4).map((dl) => (
+                  (data.upcomingDeadlines ?? []).slice(0, 4).map((dl) => (
                     <Link
                       key={dl.id}
                       to={dl.linkTo}

@@ -104,7 +104,7 @@ export function AppShell() {
 
   const currentPageTitle = useMemo(() => {
     if (location.pathname.startsWith('/events/')) return 'Event Details';
-    return PAGE_TITLES[location.pathname] ?? 'CSI Studio';
+    return PAGE_TITLES[location.pathname] ?? 'CSI StudioFlow';
   }, [location.pathname]);
 
   const searchResults = useMemo(() => {
@@ -167,12 +167,14 @@ export function AppShell() {
       >
         <div className={cn('flex h-14 items-center border-b px-3.5', collapsed ? 'justify-center' : 'justify-between')}>
           <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-foreground text-background font-display text-sm font-bold shadow-xs">
-              CS
-            </div>
+            <img
+              src="/csi-logo.svg"
+              alt="CSI Logo"
+              className="h-8 w-8 shrink-0 rounded-md border border-border bg-black p-1 object-contain shadow-xs"
+            />
             {!collapsed && (
               <div className="leading-tight">
-                <span className="font-display text-sm font-bold tracking-tight block">CSI Studio</span>
+                <span className="font-display text-sm font-bold tracking-tight block">CSI StudioFlow</span>
                 <span className="text-[11px] text-muted-foreground block">Content Ops</span>
               </div>
             )}
@@ -220,10 +222,12 @@ export function AppShell() {
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="p-0 w-72 bg-sidebar">
           <SheetHeader className="flex h-14 flex-row items-center gap-2.5 border-b px-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-foreground text-background font-display text-sm font-bold">
-              CS
-            </div>
-            <SheetTitle className="text-sm font-bold">CSI Studio</SheetTitle>
+            <img
+              src="/csi-logo.svg"
+              alt="CSI Logo"
+              className="h-8 w-8 shrink-0 rounded-md border border-border bg-black p-1 object-contain"
+            />
+            <SheetTitle className="text-sm font-bold">CSI StudioFlow</SheetTitle>
           </SheetHeader>
           <div className="flex flex-col h-[calc(100%-3.5rem)]">
             {renderNavLinks(false, () => setMobileOpen(false))}
