@@ -1,15 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "backend",
+  "name": "csi-studioflow",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-23",
 
-  "hyperdrive": [
-  {
-    "binding": "HYPERDRIVE",
-    "id": "73b0ea3c5cec46fc82bd20e4931d8607"
+  "assets": {
+    "directory": "../frontend/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   }
-],
+
+  // Paid plan only — using free-tier DATABASE_URL secret instead:
+  // "hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "73b0ea3c5cec46fc82bd20e4931d8607"
+  //   }
+  // ],
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],
